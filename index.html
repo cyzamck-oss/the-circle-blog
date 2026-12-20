@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -260,7 +262,16 @@
 
       <!-- Cards Grid -->
       <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
+{% for post in site.posts %}
+<a href="{{ post.url | relative_url }}" class="block rounded-2xl border border-[#E6EBF2] bg-white p-6 hover:shadow-md transition-shadow">
+  <p class="text-xs font-semibold uppercase tracking-wider text-[#0066EE] mb-2">
+    {{ post.category | default: "Story" }} &bull; {{ post.date | date: "%b %-d, %Y" }}
+  </p>
+  <h3 class="font-display text-xl font-bold text-[#0A0A0A] mb-2">{{ post.title }}</h3>
+  <p class="text-sm text-[#4A5568] line-clamp-3">{{ post.excerpt | strip_html }}</p>
+</a>
+{% endfor %}
+      
       <!-- Empty State -->
       <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-[#E6EBF2]">
         <p class="font-display text-xl font-bold text-[#0A0A0A] mb-2">No stories matched that search.</p>
