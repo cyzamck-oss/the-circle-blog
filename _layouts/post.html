@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title }} — The Circle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-snow: #FFFAFA; --ink-obsidian: #0A0A0A; --accent-blue: #0066EE; --tint-ice: #EFF5FF; }
+    body { background: var(--bg-snow); color: var(--ink-obsidian); font-family: 'DM Sans', system-ui, sans-serif; }
+    .font-display { font-family: 'Fraunces', Georgia, serif; }
+    .prose-article h2, .prose-article h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; margin-top: 1.75rem; margin-bottom: 0.65rem; }
+    .prose-article p { margin-bottom: 1.15rem; line-height: 1.75; color: #24292F; }
+    .prose-article ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1.25rem; }
+    .prose-article blockquote { border-left: 4px solid var(--accent-blue); background: var(--tint-ice); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 0.75rem 0.75rem 0; font-family: 'Fraunces', Georgia, serif; }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="border-b border-[#E6EBF2] bg-[#FFFAFA]/95 sticky top-0 z-40">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="{{ '/' | relative_url }}" class="font-display text-xl font-bold hover:text-[#0066EE]">← The Circle</a>
+      <span class="text-xs font-semibold uppercase tracking-wider text-[#0066EE]">{{ page.category | default: "Story" }}</span>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <p class="text-sm text-[#4A5568] mb-3">{{ page.date | date: "%B %-d, %Y" }}{% if page.author %} &bull; {{ page.author }}{% endif %}</p>
+    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-8">{{ page.title }}</h1>
+    <article class="prose-article text-base sm:text-lg">
+      {{ content }}
+    </article>
+  </main>
+</body>
+</html>
