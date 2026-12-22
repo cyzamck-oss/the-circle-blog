@@ -1055,14 +1055,14 @@
       likedIds: loadJSON(LS_KEYS.likes, []),
       userComments: loadJSON(LS_KEYS.comments, {})
     };
-
-    const escapeHTML = (str) => String(str)
+    
+const escapeHTML = (str) => String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-
+    
     const getCommentsFor = (article) => {
       const seeded = article.seededComments || [];
       const added = state.userComments[article.id] || [];
