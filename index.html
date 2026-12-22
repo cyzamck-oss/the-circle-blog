@@ -756,10 +756,11 @@
   </footer>
 
   <!-- Article Reader Modal -->
-  <div id="articleModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
-    <div id="modalBackdrop" class="fixed inset-0 bg-[#0A0A0A]/60 backdrop-blur-xs"></div>
-    <div class="relative min-h-screen flex items-start justify-center p-3 sm:p-6">
-      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-[#E6EBF2] my-6 overflow-hidden">
+    <div id="articleModal" class="hidden fixed inset-0 z-50 overflow-y-auto overscroll-contain" role="dialog" aria-modal="true">
+    <div id="modalBackdrop" class="fixed inset-0 bg-[#0A0A0A]/60"></div>
+    <div class="relative min-h-full flex items-start justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-[#E6EBF2] my-4">
+        
         <!-- Modal Header -->
         <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-[#E6EBF2] px-6 py-4 flex items-center justify-between">
           <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-[#0066EE]"></span>
