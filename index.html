@@ -1,3 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Circle — Sisterhood & Mates</title>
+  <meta name="description" content="Stories, survival guides, and unfiltered truths for the people who keep you sane." />
+  <meta property="og:title" content="The Circle — Sisterhood & Mates" />
+  <meta property="og:description" content="Stories, survival guides, and unfiltered truths for the people who keep you sane." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Kuigaf';
+      src: local('Kuigaf'),
+           url('./Kuigaf.woff2') format('woff2'),
+           url('./Kuigaf.woff') format('woff'),
+           url('./Kuigaf.ttf') format('truetype');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-snow: #FFFAFA;
+      --bg-card: #FFFFFF;
+      --ink-obsidian: #0A0A0A;
+      --ink-muted: #4A5568;
+      --accent-blue: #0066EE;
+      --accent-blue-hover: #0052C2;
+      --tint-ice: #EFF5FF;
+      --tint-ice-border: #DCEAFF;
+      --line-soft: #E6EBF2;
+      --font-display: 'Kuigaf', 'Fraunces', 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-snow);
+      color: var(--ink-obsidian);
+      font-family: var(--font-body);
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prose-article h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-obsidian);
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+    .prose-article p {
+      margin-bottom: 1.15rem;
+      line-height: 1.75;
+      color: #24292F;
+    }
+    .prose-article ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin-bottom: 1.25rem;
+      color: #24292F;
+    }
+    .prose-article li {
+      margin-bottom: 0.5rem;
+      line-height: 1.65;
+    }
+    .prose-article blockquote {
+      border-left: 4px solid var(--accent-blue);
+      background-color: var(--tint-ice);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink-obsidian);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#DCEAFF] selection:text-[#0066EE]">
+
+  <!-- Header Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FFFAFA]/95 backdrop-blur-md border-b border-[#E6EBF2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo + Wordmark -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0" aria-label="The Circle Home">
+          <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 rounded-[6px] shrink-0 shadow-sm">
+            <rect width="100" height="100" rx="14" fill="#000000"/>
+            <!-- White arched handle -->
+            <path d="M31 32 C31 9, 69 9, 69 32" stroke="#FFFFFF" stroke-width="5.5" fill="none" stroke-linecap="butt"/>
+            <!-- 7 Alternating Cobalt & White Scalloped Awning Stripes -->
+            <path d="M8 31 H20 V45 A6 6 0 0 1 8 45 Z" fill="#0066EE"/>
+            <path d="M20 31 H32 V45 A6 6 0 0 1 20 45 Z" fill="#FFFFFF"/>
+            <path d="M32 31 H44 V45 A6 6 0 0 1 32 45 Z" fill="#0066EE"/>
+            <path d="M44 31 H56 V45 A6 6 0 0 1 44 45 Z" fill="#FFFFFF"/>
+            <path d="M56 31 H68 V45 A6 6 0 0 1 56 45 Z" fill="#0066EE"/>
+            <path d="M68 31 H80 V45 A6 6 0 0 1 68 45 Z" fill="#FFFFFF"/>
+            <path d="M80 31 H92 V45 A6 6 0 0 1 80 45 Z" fill="#0066EE"/>
+            <!-- Blue U-shaped frame -->
+            <path d="M11 54 V80 H89 V54" stroke="#0066EE" stroke-width="6.5" fill="none" stroke-linejoin="miter"/>
+            <!-- Bottom cobalt bar with two black dots -->
+            <rect x="6" y="86" width="88" height="9" fill="#0066EE"/>
+            <circle cx="80" cy="90.5" r="2.2" fill="#000000"/>
+            <circle cx="87.5" cy="90.5" r="2.2" fill="#000000"/>
+          </svg>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0A0A0A] group-hover:text-[#0066EE] transition-colors">
+            The Circle
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#0A0A0A]">
+          <a href="#stories" class="hover:text-[#0066EE] transition-colors">Stories</a>
+          <a href="#newsletter" class="hover:text-[#0066EE] transition-colors">Group Chat</a>
+          <a href="#contact" class="hover:text-[#0066EE] transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="toggleSearchBtn" class="p-2 rounded-lg text-[#0A0A0A] hover:bg-[#EFF5FF] hover:text-[#0066EE] transition-colors" aria-label="Search stories">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+
+          <button id="openSavedBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E6EBF2] bg-white hover:border-[#0066EE] hover:text-[#0066EE] text-sm font-medium transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5Z"/>
+            </svg>
+            <span class="hidden sm:inline">Saved</span>
+            <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#EFF5FF] text-[#0066EE] text-xs font-bold">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-[#0A0A0A] hover:bg-[#EFF5FF]" aria-label="Open menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Header Search -->
+      <div id="headerSearchBar" class="hidden pb-4">
+        <div class="relative">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="headerSearchInput" type="text" placeholder="Search sisterhood, mates, dilemmas, hangouts..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#DCEAFF] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E6EBF2] bg-white px-4 py-3 space-y-2">
+      <a href="#stories" class="block py-2 text-sm font-medium text-[#0A0A0A] hover:text-[#0066EE]">Stories</a>
+      <a href="#newsletter" class="block py-2 text-sm font-medium text-[#0A0A0A] hover:text-[#0066EE]">Group Chat</a>
+      <a href="#contact" class="block py-2 text-sm font-medium text-[#0A0A0A] hover:text-[#0066EE]">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Masthead -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-12">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF5FF] border border-[#DCEAFF] text-[#0066EE] text-xs font-semibold uppercase tracking-wider mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0066EE]"></span>
+          Sisterhood &amp; Mates Editorial
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0A0A0A] leading-[1.08] mb-4">
+          Stories, survival guides, and unfiltered truths for the people who keep you sane.
+        </h1>
+        <p class="text-base sm:text-lg text-[#4A5568] leading-relaxed">
+          Warm, witty, zero judgment. Equal parts hype squad and reality check—for fierce sisterhood, solid ride-or-die mates, and crews that actually last past your twenties.
+        </p>
+      </div>
+
+      <!-- Featured Post Card -->
+      <article id="featuredCard" class="group cursor-pointer rounded-3xl overflow-hidden border border-[#E6EBF2] bg-white shadow-sm hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 bg-[#0A0A0A] relative min-h-[260px] lg:min-h-[380px] flex flex-col justify-between p-8 sm:p-10 text-white overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_18%,rgba(0,102,238,0.42),transparent_55%)]"></div>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#0066EE] text-white text-xs font-semibold uppercase tracking-wider">Welcome Post</span>
+            <span id="featuredReadTime" class="text-xs text-white/80 font-medium">3 min read</span>
+          </div>
+          <div class="relative z-10 mt-10">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#99C2FF] font-semibold mb-2">Issue 01 &bull; Inaugural Drop</p>
+            <p class="font-display text-2xl sm:text-3xl leading-snug text-white/95">
+              “Pull up a chair. A good circle isn’t a performance stage—it’s the table where you can actually exhale.”
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#0066EE] mb-3">
+              <span id="featuredCategory">The Group Chat Files</span>
+              <span class="text-neutral-300">&bull;</span>
+              <span id="featuredDate" class="text-[#4A5568] font-medium normal-case tracking-normal">December 22, 2026</span>
+            </div>
+            <h2 id="featuredTitle" class="font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A] group-hover:text-[#0066EE] transition-colors leading-tight mb-4"></h2>
+            <p id="featuredExcerpt" class="text-[#4A5568] leading-relaxed mb-6"></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#E6EBF2]">
+            <div class="flex items-center gap-3">
+              <div id="featuredAuthorInitials" class="w-9 h-9 rounded-full bg-[#EFF5FF] text-[#0066EE] font-bold text-xs flex items-center justify-center border border-[#DCEAFF]"></div>
+              <div>
+                <p id="featuredAuthor" class="text-sm font-semibold text-[#0A0A0A]"></p>
+                <p class="text-xs text-[#4A5568]">Founding Editor</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[#4A5568] font-medium">
+              <span id="featuredCommentCount" class="inline-flex items-center gap-1"></span>
+              <span class="inline-flex items-center gap-1 text-[#0066EE] font-semibold">
+                Read story
+                <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Stories Directory -->
+    <section id="stories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A]">Latest from The Circle</h2>
+          <p class="text-sm text-[#4A5568] mt-1">Filter by pillar or search for a topic.</p>
+        </div>
+        <div class="relative w-full md:w-72">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="inlineSearchInput" type="text" placeholder="Filter stories..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-[#E6EBF2] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex flex-wrap gap-2 mb-8"></div>
+
+      <!-- Cards Grid -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-[#E6EBF2]">
+        <p class="font-display text-xl font-bold text-[#0A0A0A] mb-2">No stories matched that search.</p>
+        <p class="text-sm text-[#4A5568] mb-5">Try a different keyword or reset the category filter.</p>
+        <button id="resetFiltersBtn" class="px-4 py-2 rounded-lg bg-[#0066EE] text-white text-sm font-semibold hover:bg-[#0052C2] transition-colors">
+          Show all stories
+        </button>
+      </div>
+    </section>
+
+    <!-- Newsletter Banner -->
+    <section id="newsletter" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="rounded-3xl bg-[#0A0A0A] text-white p-8 sm:p-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_90%_20%,rgba(0,102,238,0.45),transparent_50%)]"></div>
+        <div class="relative z-10 max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#99C2FF] mb-2">Weekly Dispatch</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mb-3">Drop into the Group Chat</h2>
+          <p class="text-neutral-300 mb-6 leading-relaxed">
+            One honest email a week with new dilemmas, low-effort hangout ideas, and zero toxic positivity. No spam, unsubscribe anytime.
+          </p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3" novalidate>
+            <input id="newsletterEmail" type="email" placeholder="you@example.com"
+              class="flex-1 px-4 py-3 rounded-xl bg-white text-[#0A0A0A] placeholder-neutral-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#0066EE] hover:bg-[#0052C2] text-white font-semibold text-sm transition-colors shrink-0">
+              Count me in
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="text-sm mt-3 hidden"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Formspree) -->
+    <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="bg-white border border-[#E6EBF2] rounded-3xl p-7 sm:p-10 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#0066EE] mb-2">Say Hey</p>
+        <h2 class="font-display text-3xl font-bold text-[#0A0A0A] mb-2">Slide into The Circle</h2>
+        <p class="text-[#4A5568] mb-8">
+          Got a story pitch, a group chat dilemma, or want to collaborate? Drop us a note.
+        </p>
+
+        <form id="contactForm" action="https://formspree.io/f/xyejnzkb" method="POST" class="space-y-5">
+          <input type="hidden" name="_subject" value="New message from The Circle Blog" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-[#0A0A0A] mb-1.5">Name</label>
+              <input id="contact-name" type="text" name="name" required placeholder="Your name"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E6EBF2] bg-[#FFFAFA] text-[#0A0A0A] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-[#0A0A0A] mb-1.5">Email</label>
+              <input id="contact-email" type="email" name="email" required placeholder="you@example.com"
+                class="w-full px-4 py-2.5 rounded-xl border border-[#E6EBF2] bg-[#FFFAFA] text-[#0A0A0A] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-sm font-medium text-[#0A0A0A] mb-1.5">Message</label>
+            <textarea id="contact-message" name="message" rows="4" required placeholder="Spill the tea or share your idea..."
+              class="w-full px-4 py-2.5 rounded-xl border border-[#E6EBF2] bg-[#FFFAFA] text-[#0A0A0A] text-sm focus:outline-none focus:ring-2 focus:ring-[#0066EE]"></textarea>
+          </div>
+
+          <button type="submit" id="contactSubmitBtn"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#0066EE] hover:bg-[#0052C2] text-white font-semibold text-sm transition-colors cursor-pointer">
+            Send Message
+          </button>
+
+          <p id="contactStatus" class="text-sm font-medium hidden"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E6EBF2] bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <span class="font-display text-xl font-bold text-[#0A0A0A]">The Circle</span>
+        <p class="text-xs text-[#4A5568] mt-1">Stories, survival guides, and unfiltered truths for the people who keep you sane.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm text-[#4A5568]">
+        <a href="#stories" class="hover:text-[#0066EE] transition-colors">Stories</a>
+        <a href="#newsletter" class="hover:text-[#0066EE] transition-colors">Group Chat</a>
+        <a href="#contact" class="hover:text-[#0066EE] transition-colors">Contact</a>
+        <span class="text-xs text-neutral-400">&copy; 2026 The Circle</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+    <div id="modalBackdrop" class="fixed inset-0 bg-[#0A0A0A]/60 backdrop-blur-xs"></div>
+    <div class="relative min-h-screen flex items-start justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-[#E6EBF2] my-6 overflow-hidden">
+        <!-- Modal Header -->
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-[#E6EBF2] px-6 py-
 ---
 ---
 <!DOCTYPE html>
@@ -317,7 +681,7 @@
           <!-- Optional: remove if you want default Formspree redirect -->
           <input type="hidden" name="_subject" value="New message from The Circle Blog" />
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          
             <div>
               <label for="contact-name" class="block text-sm font-medium text-[#0A0A0A] mb-1.5">Name</label>
               <input id="contact-name" type="text" name="name" required placeholder="Your name"
