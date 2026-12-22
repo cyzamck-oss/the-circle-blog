@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -367,3 +367,722 @@
   <div id="articleModal" class="hidden fixed inset-0 z-50 overflow-y-auto overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div id="modalBackdrop" class="fixed inset-0 bg-[#0A0A0A]/60"></div>
     <div class="relative min-h-full 
+      max-w-3xl bg-white rounded-3xl shadow-2xl border border-[#E6EBF2] my-4">
+        <!-- Modal Header -->
+        <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-[#E6EBF2] rounded-t-3xl px-5 sm:px-6 py-4 flex items-center justify-between gap-2">
+          <span id="modalCategory" class="text-xs font-semibold uppercase tracking-wider text-[#0066EE] truncate"></span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="modalLikeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E6EBF2] text-xs font-semibold hover:border-[#0066EE] transition-colors" aria-label="Like story">
+              <svg id="modalLikeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              <span id="modalLikeCount">0</span>
+            </button>
+            <button id="modalBookmarkBtn" type="button" class="p-2 rounded-lg border border-[#E6EBF2] hover:border-[#0066EE] transition-colors" aria-label="Bookmark story">
+              <svg id="modalBookmarkIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5Z"/>
+              </svg>
+            </button>
+            <button id="modalCopyBtn" type="button" class="p-2 rounded-lg border border-[#E6EBF2] hover:border-[#0066EE] transition-colors" aria-label="Copy link">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </button>
+            <button id="closeModalBtn" type="button" class="p-2 rounded-lg bg-[#EFF5FF] text-[#0A0A0A] hover:bg-[#0066EE] hover:text-white transition-colors" aria-label="Close modal">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 sm:px-10 py-8">
+          <h2 id="modalTitle" class="font-display text-3xl sm:text-4xl font-bold text-[#0A0A0A] leading-tight mb-4"></h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[#4A5568] pb-6 mb-6 border-b border-[#E6EBF2]">
+            <span id="modalAuthor" class="font-semibold text-[#0A0A0A]"></span>
+            <span>&bull;</span>
+            <span id="modalDate"></span>
+            <span>&bull;</span>
+            <span id="modalReadTime"></span>
+          </div>
+
+          <div id="modalContent" class="prose-article"></div>
+
+          <!-- Comments Section -->
+          <div class="mt-10 pt-8 border-t border-[#E6EBF2]">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-display text-2xl font-bold text-[#0A0A0A]">
+                Comments <span id="commentsHeadingCount" class="text-base font-sans font-semibold text-[#0066EE] ml-1">(0)</span>
+              </h3>
+            </div>
+
+            <form id="commentForm" class="space-y-3 mb-8 bg-[#FFFAFA] border border-[#E6EBF2] rounded-2xl p-4 sm:p-5">
+              <div>
+                <input id="commentAuthorInput" type="text" placeholder="Your name (optional — defaults to Anonymous Mate)"
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0066EE]" />
+              </div>
+              <div>
+                <textarea id="commentTextInput" rows="3" required placeholder="Drop your honest take in the circle..."
+                  class="w-full px-3.5 py-2 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0066EE]"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2 rounded-lg bg-[#0066EE] hover:bg-[#0052C2] text-white text-sm font-semibold transition-colors">
+                  Post reply
+                </button>
+              </div>
+            </form>
+
+            <div id="commentsList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Stories Drawer -->
+  <div id="savedDrawer" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Saved Stories">
+    <div id="savedBackdrop" class="fixed inset-0 bg-[#0A0A0A]/50"></div>
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl border-l border-[#E6EBF2] flex flex-col">
+      <div class="px-6 py-5 border-b border-[#E6EBF2] flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#0A0A0A]">Saved Stories</h3>
+          <p class="text-xs text-[#4A5568]">Stored right in your browser</p>
+        </div>
+        <button id="closeSavedBtn" type="button" class="p-2 rounded-lg hover:bg-[#EFF5FF] text-[#0A0A0A]" aria-label="Close saved drawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="savedList" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-sm font-medium shadow-lg"></div>
+
+  <script>
+    // Editorial categories
+    const CATEGORIES = [
+      'All',
+      'The Group Chat Files',
+      'Showing Up',
+      'Out of the House',
+      'Hype & Receipts'
+    ];
+
+    // All 7 stories
+    const ARTICLES = [
+      {
+        id: 'pull-up-a-chair',
+        featured: true,
+        category: 'The Group Chat Files',
+        title: 'Pull Up a Chair: Why We Built The Circle',
+        excerpt: 'Most group chats are loud, chaotic, and impossible to catch up on—yet somehow still leave you feeling like you’re doing life alone.',
+        author: 'Maya Khumalo',
+        initials: 'MK',
+        date: 'December 22, 2026',
+        readTime: '3 min read',
+        likes: 0,
+        content: `
+          <p>Most group chats are loud, chaotic, and impossible to catch up on—yet somehow still leave you feeling like you’re doing life alone.</p>
+          <blockquote>A good circle isn’t a performance stage where everyone posts highlight reels and pretends they have a five-year plan figured out. It’s the table where you can say, “I’m proud of this win,” and in the same breath, “I’m exhausted and need honest advice.”</blockquote>
+          <p>That tension is the whole reason The Circle feels worth protecting. Whether you came here through sisterhood, lifelong mates, or a newer crew that just gets it, this blog is meant to be the quiet companion to those conversations:</p>
+          <ul>
+            <li><strong>Real talk over polish:</strong> Essays on friendship maintenance, growing apart without bitterness, ambition, and rest.</li>
+            <li><strong>Receipts from real life:</strong> Small habits and scripts that actually work when things get messy.</li>
+            <li><strong>Community threads:</strong> Prompts you can bring straight to your next coffee date or voice-note round.</li>
+          </ul>
+          <p>Pull up a chair, take what helps, and share it with the people who keep you grounded.</p>
+        `,
+        seededComments: []
+      },
+      {
+        id: 'unspoken-rules',
+        featured: false,
+        category: 'The Group Chat Files',
+        title: 'The Unspoken Rules of Being a Good Mate After Everyone Gets Busy',
+        excerpt: 'Nobody warns you that the hardest part of adult friendship isn’t a dramatic falling-out—it’s three weeks passing because you both thought you replied to that text.',
+        author: 'Maya Khumalo',
+        initials: 'MK',
+        date: 'May 12, 2026',
+        readTime: '5 min read',
+        likes: 124,
+        content: `
+          <p>Nobody warns you that the hardest part of adult friendship isn’t a dramatic falling-out—it’s three weeks passing because you both thought you replied to that text.</p>
+          <blockquote>Real sisterhood and solid mateship don’t run on daily check-ins. They run on zero-guilt re-entry.</blockquote>
+          <p>If I take four days to answer your voice note, it doesn’t mean I love you less; it means I opened it while making toast, mentally composed a brilliant five-minute response, and then forgot the entire concept of language until Tuesday.</p>
+          <h3>The 4 Rules of Busy-Season Loyalty</h3>
+          <ul>
+            <li><strong>Kill the apology loop:</strong> Stop opening every message with “So sorry I’m the worst friend.” You’re not the worst; you’re paying bills and trying to drink water.</li>
+            <li><strong>Send the double text:</strong> If a meme makes you think of them, send it. No context required, no reply deadline attached.</li>
+            <li><strong>Put dates on the actual calendar:</strong> “We need to catch up soon” is a lie we all tell ourselves. “Coffee next Saturday at 10?” is a plan.</li>
+            <li><strong>Accept the 5-minute catch-up:</strong> Not every hangout has to be a four-hour dinner. A quick phone call while walking the dog still counts.</li>
+          </ul>
+          <p>The best friendships aren’t the ones that never get busy—they’re the ones where you can walk back into the room after a month and pick up mid-sentence.</p>
+        `,
+        seededComments: [
+          { id: 'c1', author: 'Thabo M.', text: '“Zero-guilt re-entry” needs to be printed on a hoodie immediately.', date: '2 days ago', userOwned: false },
+          { id: 'c2', author: 'Lerato D.', text: 'I literally replied to my best mate in my head on Thursday and just realized I never hit send.', date: '1 day ago', userOwned: false }
+        ]
+      },
+      {
+        id: 'dont-like-new-partner',
+        featured: false,
+        category: 'The Group Chat Files',
+        title: 'How to Tell Your Best Mate You Don’t Like Their New Partner (Without Starting a War)',
+        excerpt: 'The delicate art of keeping your honest opinion locked, loaded, and actually helpful when the group chat hits DEFCON 2.',
+        author: 'Nandi Brooks',
+        initials: 'NB',
+        date: 'May 8, 2026',
+        readTime: '6 min read',
+        likes: 98,
+        content: `
+          <p>Every tight-knit circle eventually faces the same boss level: your favourite human brings home someone who gives the entire group instant eye-twitch energy.</p>
+          <h3>Step 1: Separate “annoying” from “harmful”</h3>
+          <p>If they just chew loudly or quote podcasts too much, take a breath and keep it light. If they are disrespectful, isolating, or consistently leaving your mate drained, that’s when you step in.</p>
+          <h3>Step 2: Focus on your mate, not the prosecution</h3>
+          <blockquote>Don’t put their partner on trial. Ask your mate how they actually feel when the room is quiet.</blockquote>
+          <ul>
+            <li>Use observations, not labels: “I noticed you’ve seemed stressed after the last few dinners” beats “He’s a walking red flag.”</li>
+            <li>Keep the door unlocked: If they get defensive, back off gently so they still feel safe calling you later.</li>
+          </ul>
+        `,
+        seededComments: [
+          { id: 'c3', author: 'Sbu N.', text: 'Learned this the hard way in my early twenties. Keeping the door unlocked is everything.', date: '3 days ago', userOwned: false }
+        ]
+      },
+      {
+        id: 'friday-night-themes',
+        featured: false,
+        category: 'Out of the House',
+        title: '5 Low-Budget Friday Night Themes That Beat the Same Crowded Bar',
+        excerpt: 'Skip the overpriced drinks and shouting over bass. Here is how to host a chaotic, iconic night for under the price of one round.',
+        author: 'Kabelo Grant',
+        initials: 'KG',
+        date: 'May 4, 2026',
+        readTime: '4 min read',
+        likes: 87,
+        content: `
+          <p>Nobody needs to spend half their grocery budget just to yell “WHAT?” at their best friends over a sticky bar table.</p>
+          <h3>The 5 Zero-Ego Themes</h3>
+          <ul>
+            <li><strong>PowerPoint Night:</strong> Everyone gets 5 slides on something wildly niche—ranking every ex’s vibe, or why your mate would survive a heist.</li>
+            <li><strong>Bring a Board (Not Just Cheese):</strong> One brings snacks, one brings dips, one brings fruit, one brings something unexpectedly genius.</li>
+            <li><strong>Bad Movie Bracket:</strong> Pick two 2000s rom-coms or cheesy action flicks and run live commentary.</li>
+            <li><strong>Swap &amp; Sip:</strong> Everyone brings three clothes or books they don’t use anymore. Free wardrobe refresh.</li>
+            <li><strong>Playlist Roulette:</strong> Take turns queuing one nostalgic track you forgot existed and tell the story behind it.</li>
+          </ul>
+        `,
+        seededComments: [
+          { id: 'c4', author: 'Jess K.', text: 'PowerPoint night literally healed our whole friend group last month.', date: '4 days ago', userOwned: false }
+        ]
+      },
+      {
+        id: 'emergency-kit',
+        featured: false,
+        category: 'Showing Up',
+        title: 'The “No-Questions-Asked” Emergency Kit Every Tight-Knit Circle Should Have',
+        excerpt: 'Beyond texting “here if you need me,” here is the exact playbook for showing up when life blindsides one of your own.',
+        author: 'Tumi Okafor',
+        initials: 'TO',
+        date: 'April 29, 2026',
+        readTime: '5 min read',
+        likes: 112,
+        content: `
+          <p>“Let me know if you need anything” sounds kind, yet it accidentally hands homework to someone who is already drowning.</p>
+          <blockquote>Offer two specific options instead of an open-ended question: “Soup at 6 or silence on the couch?”</blockquote>
+          <h3>What Goes in the Kit</h3>
+          <ul>
+            <li><strong>The Practical Drop-Off:</strong> Paper plates, good coffee, snacks, and a meal that doesn’t require cooking.</li>
+            <li><strong>The Quiet Presence:</strong> Fold their laundry, take out the bins, or sit in the same room without forcing a pep talk.</li>
+            <li><strong>The Follow-Up Date:</strong> Put a reminder in your phone for three weeks later—right after the initial wave of texts dies down.</li>
+          </ul>
+        `,
+        seededComments: []
+      },
+      {
+        id: 'hype-receipts-toast',
+        featured: false,
+        category: 'Hype & Receipts',
+        title: 'Why You Should Start Hype-Texting Your Mates on Random Tuesdays',
+        excerpt: 'Save the speeches for weddings if you want—or tell the people you love why they’re brilliant while they’re still folding laundry.',
+        author: 'Maya Khumalo',
+        initials: 'MK',
+        date: 'April 22, 2026',
+        readTime: '3 min read',
+        likes: 76,
+        content: `
+          <p>We keep so much appreciation locked in drafts because we think it’s cheesy to say out loud without a birthday or a big promotion attached.</p>
+          <p>Send the specific receipt instead: “Still thinking about how calm you kept everyone last weekend,” or “You handled that interview like a pro.” Specific praise hits ten times harder than generic compliments.</p>
+        `,
+        seededComments: []
+      },
+      {
+        id: 'out-of-house-sunday-walk',
+        featured: false,
+        category: 'Out of the House',
+        title: 'The Sacred Art of the Zero-Agenda Sunday Walk',
+        excerpt: 'No reservations, no outfits, no splitting a complicated bill—just trainers, coffee, and three miles of pure therapy.',
+        author: 'Kabelo Grant',
+        initials: 'KG',
+        date: 'April 15, 2026',
+        readTime: '4 min read',
+        likes: 64,
+        content: `
+          <p>Something happens when friends walk side by side instead of staring across a table: the awkward pauses disappear and the honest stories come out faster.</p>
+          <ul>
+            <li>Pick one easy route everyone can do without gear.</li>
+            <li>Grab one takeaway coffee at the halfway mark.</li>
+            <li>Phones on silent until you get back to the car.</li>
+          </ul>
+        `,
+        seededComments: []
+      }
+    ];
+
+    // Local Storage helpers
+    const LS_KEYS = {
+      saved: 'the_circle_saved_v1',
+      likes: 'the_circle_likes_v1',
+      comments: 'the_circle_comments_v1'
+    };
+
+    const loadJSON = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const saveJSON = (key, val) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // Ignore storage errors (e.g. private browsing restrictions)
+      }
+    };
+
+    // App state
+    const state = {
+      category: 'All',
+      query: '',
+      activeArticleId: null,
+      savedIds: loadJSON(LS_KEYS.saved, []),
+      likedIds: loadJSON(LS_KEYS.likes, []),
+      userComments: loadJSON(LS_KEYS.comments, {})
+    };
+
+    // Escape HTML to prevent XSS
+    const escapeHTML = (str) => String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const getCommentsFor = (article) => {
+      const seeded = article.seededComments || [];
+      const added = state.userComments[article.id] || [];
+      return [...seeded, ...added];
+    };
+
+    const getLikeCount = (article) => article.likes + (state.likedIds.includes(article.id) ? 1 : 0);
+
+    // Toast helper
+    const showToast = (msg) => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    };
+
+    // Clipboard helper (works in iframes too)
+    const copyCurrentUrl = () => {
+      const url = window.location.href;
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Link copied to clipboard');
+      } catch {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link copied to clipboard')).catch(() => showToast('Could not copy link'));
+        } else {
+          showToast('Could not copy link');
+        }
+      }
+    };
+
+    // Render featured hero post
+    const renderFeatured = () => {
+      const f = ARTICLES.find(a => a.featured) || ARTICLES[0];
+      document.getElementById('featuredCategory').textContent = f.category;
+      document.getElementById('featuredDate').textContent = f.date;
+      document.getElementById('featuredReadTime').textContent = f.readTime;
+      document.getElementById('featuredTitle').textContent = f.title;
+      document.getElementById('featuredExcerpt').textContent = f.excerpt;
+      document.getElementById('fAuthor').textContent = f.author;
+      document.getElementById('featuredAuthorInitials').textContent = f.initials;
+      const count = getCommentsFor(f).length;
+      document.getElementById('featuredCommentCount').textContent = `${count} ${count === 1 ? 'comment' : 'comments'}`;
+      document.getElementById('featuredCard').onclick = () => openModal(f.id);
+    };
+
+    // Render category filter pills
+    const renderFilters = () => {
+      const wrap = document.getElementById('categoryFilters');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `<button type="button" data-cat="${escapeHTML(cat)}" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+          active
+            ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+            : 'bg-white text-[#0A0A0A] border-[#E6EBF2] hover:border-[#0066EE] hover:text-[#0066EE]'
+        }">${escapeHTML(cat)}</button>`;
+      }).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state.category = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        };
+      });
+    };
+
+    // Render articles grid
+    const renderGrid = () => {
+      const q = state.query.trim().toLowerCase();
+      const filtered = ARTICLES.filter(a => {
+        const catOk = state.category === 'All' || a.category === state.category;
+        const qOk = !q ||
+          a.title.toLowerCase().includes(q) ||
+          a.excerpt.toLowerCase().includes(q) ||
+          a.category.toLowerCase().includes(q) ||
+          a.author.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      const grid = document.getElementById('articlesGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(a => {
+        const isSaved = state.savedIds.includes(a.id);
+        const commentCount = getCommentsFor(a).length;
+        const likeCount = getLikeCount(a);
+        return `
+          <article class="flex flex-col justify-between bg-white rounded-2xl border border-[#E6EBF2] p-6 hover:border-[#0066EE] hover:shadow-sm transition-all">
+            <div class="cursor-pointer" data-open="${a.id}">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-[#EFF5FF] text-[#0066EE] text-[11px] font-semibold uppercase tracking-wide">${escapeHTML(a.category)}</span>
+                <span class="text-xs text-[#4A5568]">${escapeHTML(a.readTime)}</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-[#0A0A0A] leading-snug mb-2.5 hover:text-[#0066EE] transition-colors">${escapeHTML(a.title)}</h3>
+              <p class="text-sm text-[#4A5568] leading-relaxed line-clamp-3 mb-5">${escapeHTML(a.excerpt)}</p>
+            </div>
+            <div class="pt-4 border-t border-[#E6EBF2] flex items-center justify-between text-xs text-[#4A5568]">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-[#EFF5FF] text-[#0066EE] font-bold flex items-center justify-center border border-[#DCEAFF]">${escapeHTML(a.initials)}</span>
+                <span class="font-medium text-[#0A0A0A]">${escapeHTML(a.author)}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span>&hearts; ${likeCount}</span>
+                <span>${commentCount} ${commentCount === 1 ? 'reply' : 'replies'}</span>
+                <button type="button" data-save="${a.id}" class="p-1 rounded hover:bg-[#EFF5FF] ${isSaved ? 'text-[#0066EE]' : 'text-neutral-400'}" aria-label="Save story">
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5Z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open]').forEach(el => {
+        el.onclick = () => openModal(el.dataset.open);
+      });
+      grid.querySelectorAll('[data-save]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          toggleSave(btn.dataset.save);
+        };
+      });
+    };
+
+    const updateSavedBadge = () => {
+      document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+    };
+
+    const toggleSave = (id) => {
+      if (state.savedIds.includes(id)) {
+        state.savedIds = state.savedIds.filter(x => x !== id);
+        showToast('Removed from Saved Stories');
+      } else {
+        state.savedIds.push(id);
+        showToast('Saved to your reading stash');
+      }
+      saveJSON(LS_KEYS.saved, state.savedIds);
+      updateSavedBadge();
+      renderGrid();
+      renderSavedDrawer();
+      if (state.activeArticleId === id) updateModalButtons(id);
+    };
+
+    const toggleLike = (id) => {
+      if (state.likedIds.includes(id)) {
+        state.likedIds = state.likedIds.filter(x => x !== id);
+      } else {
+        state.likedIds.push(id);
+      }
+      saveJSON(LS_KEYS.likes, state.likedIds);
+      updateModalButtons(id);
+      renderGrid();
+    };
+
+    const updateModalButtons = (id) => {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      const liked = state.likedIds.includes(id);
+      const saved = state.savedIds.includes(id);
+      document.getElementById('modalLikeCount').textContent = getLikeCount(a);
+      document.getElementById('modalLikeIcon').setAttribute('fill', liked ? '#0066EE' : 'none');
+      document.getElementById('modalLikeIcon').setAttribute('stroke', liked ? '#0066EE' : 'currentColor');
+      document.getElementById('modalBookmarkIcon').setAttribute('fill', saved ? '#0066EE' : 'none');
+      document.getElementById('modalBookmarkIcon').setAttribute('stroke', saved ? '#0066EE' : 'currentColor');
+    };
+
+    const renderComments = (article) => {
+      const list = getCommentsFor(article);
+      document.getElementById('commentsHeadingCount').textContent = `(${list.length})`;
+      const container = document.getElementById('commentsList');
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-sm text-[#4A5568] italic">No replies yet. Start the group chat below.</p>`;
+        return;
+      }
+      container.innerHTML = list.map(c => `
+        <div class="rounded-2xl border border-[#E6EBF2] bg-white p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold text-[#0A0A0A]">${escapeHTML(c.author)}</span>
+              <span class="text-xs text-[#4A5568]">&bull; ${escapeHTML(c.date)}</span>
+            </div>
+            ${c.userOwned ? `<button type="button" data-del-comment="${c.id}" class="text-xs text-red-600 hover:underline font-medium">Delete</button>` : ''}
+          </div>
+          <p class="text-sm text-[#24292F] leading-relaxed">${escapeHTML(c.text)}</p>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-del-comment]').forEach(btn => {
+        btn.onclick = () => {
+          const cid = btn.dataset.delComment;
+          state.userComments[article.id] = (state.userComments[article.id] || []).filter(x => x.id !== cid);
+          saveJSON(LS_KEYS.comments, state.userComments);
+          renderComments(article);
+          renderGrid();
+          renderFeatured();
+          showToast('Reply deleted');
+        };
+      });
+    };
+
+    const openModal = (id) => {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      state.activeArticleId = id;
+      document.getElementById('modalCategory').textContent = a.category;
+      document.getElementById('modalTitle').textContent = a.title;
+      document.getElementById('modalAuthor').textContent = a.author;
+      document.getElementById('modalDate').textContent = a.date;
+      document.getElementById('modalReadTime').textContent = a.readTime;
+      document.getElementById('modalContent').innerHTML = a.content;
+      updateModalButtons(id);
+      renderComments(a);
+      const modal = document.getElementById('articleModal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+    };
+
+    const closeModal = () => {
+      state.activeArticleId = null;
+      document.getElementById('articleModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    };
+
+    const renderSavedDrawer = () => {
+      const listEl = document.getElementById('savedList');
+      const items = ARTICLES.filter(a => state.savedIds.includes(a.id));
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-12 text-sm text-[#4A5568]">Nothing saved yet. Tap the bookmark icon on any story to stash it here.</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(a => `
+        <div class="p-4 rounded-2xl border border-[#E6EBF2] hover:border-[#0066EE] transition-colors">
+          <div class="flex items-start justify-between gap-3">
+            <button type="button" data-open-saved="${a.id}" class="text-left">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0066EE] mb-1">${escapeHTML(a.category)}</p>
+              <h4 class="font-display text-base font-bold text-[#0A0A0A] leading-snug hover:text-[#0066EE]">${escapeHTML(a.title)}</h4>
+              <p class="text-xs text-[#4A5568] mt-1">${escapeHTML(a.readTime)} &bull; ${escapeHTML(a.author)}</p>
+            </button>
+            <button type="button" data-unsave="${a.id}" class="text-xs text-[#4A5568] hover:text-red-600 shrink-0">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-open-saved]').forEach(btn => {
+        btn.onclick = () => {
+          document.getElementById('savedDrawer').classList.add('hidden');
+          openModal(btn.dataset.openSaved);
+        };
+      });
+      listEl.querySelectorAll('[data-unsave]').forEach(btn => {
+        btn.onclick = () => toggleSave(btn.dataset.unsave);
+      });
+    };
+
+    // Event bindings
+    document.getElementById('toggleSearchBtn').onclick = () => {
+      const bar = document.getElementById('headerSearchBar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) document.getElementById('headerSearchInput').focus();
+    };
+
+    const syncSearch = (val) => {
+      state.query = val;
+      document.getElementById('headerSearchInput').value = val;
+      document.getElementById('inlineSearchInput').value = val;
+      renderGrid();
+    };
+    document.getElementById('headerSearchInput').oninput = (e) => syncSearch(e.target.value);
+    document.getElementById('inlineSearchInput').oninput = (e) => syncSearch(e.target.value);
+
+    document.getElementById('resetFiltersBtn').onclick = () => {
+      state.category = 'All';
+      syncSearch('');
+      renderFilters();
+      renderGrid();
+    };
+
+    document.getElementById('mobileMenuBtn').onclick = () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    };
+
+    document.getElementById('openSavedBtn').onclick = () => {
+      renderSavedDrawer();
+      document.getElementById('savedDrawer').classList.remove('hidden');
+    };
+    document.getElementById('closeSavedBtn').onclick = () => document.getElementById('savedDrawer').classList.add('hidden');
+    document.getElementById('savedBackdrop').onclick = () => document.getElementById('savedDrawer').classList.add('hidden');
+
+    document.getElementById('closeModalBtn').onclick = closeModal;
+    document.getElementById('modalBackdrop').onclick = closeModal;
+    document.getElementById('modalLikeBtn').onclick = () => state.activeArticleId && toggleLike(state.activeArticleId);
+    document.getElementById('modalBookmarkBtn').onclick = () => state.activeArticleId && toggleSave(state.activeArticleId);
+    document.getElementById('modalCopyBtn').onclick = copyCurrentUrl;
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        document.getElementById('savedDrawer').classList.add('hidden');
+      }
+    });
+
+    // Comments form
+    document.getElementById('commentForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!state.activeArticleId) return;
+      const author = document.getElementById('commentAuthorInput').value.trim() || 'Anonymous Mate';
+      const text = document.getElementById('commentTextInput').value.trim();
+      if (!text) return;
+      const article = ARTICLES.find(x => x.id === state.activeArticleId);
+      const entry = {
+        id: 'u_' + Date.now(),
+        author,
+        text,
+        date: 'Just now',
+        userOwned: true
+      };
+      if (!state.userComments[article.id]) state.userComments[article.id] = [];
+      state.userComments[article.id].push(entry);
+      saveJSON(LS_KEYS.comments, state.userComments);
+      e.target.reset();
+      renderComments(article);
+      renderGrid();
+      renderFeatured();
+      showToast('Reply posted to the circle');
+    };
+
+    // Newsletter form
+    document.getElementById('newsletterForm').onsubmit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const fb = document.getElementById('newsletterFeedback');
+      const email = input.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      fb.classList.remove('hidden');
+      if (!valid) {
+        fb.textContent = 'Pop in a valid email address so we know where to send the notes.';
+        fb.className = 'text-sm mt-3 text-red-400';
+        return;
+      }
+      fb.textContent = `You’re in! Welcome to The Circle, ${email}.`;
+      fb.className = 'text-sm mt-3 text-[#99C2FF] font-medium';
+      input.value = '';
+    };
+
+    // Contact form (Formspree)
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.textContent = 'Sending...';
+      contactStatus.classList.add('hidden');
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          contactStatus.textContent = 'Message sent! We’ll get back to you soon.';
+          contactStatus.className = 'text-sm font-medium text-[#0066EE] mt-2';
+          contactForm.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        contactStatus.textContent = 'Could not send right now. Please try again in a moment.';
+        contactStatus.className = 'text-sm font-medium text-red-600 mt-2';
+      } finally {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.textContent = 'Send Message';
+      }
+    });
+
+    // Init
+    renderFeatured();
+    renderFilters();
+    renderGrid();
+    updateSavedBadge();
+  </script>
+</body>
+</html>
